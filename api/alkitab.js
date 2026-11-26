@@ -1,19 +1,92 @@
-const BOOK_ABBR = {
-  "kejadian": "Kej", "keluaran": "Kel", "imamat": "Im", "bilangan": "Bil", "ulangan": "Ul",
-  "yosua": "Yos", "hakim-hakim": "Hak", "rut": "Rut", "1 samuel": "1Sam", "2 samuel": "2Sam",
-  "1 raja-raja": "1Raj", "2 raja-raja": "2Raj", "1 tawarikh": "1Taw", "2 tawarikh": "2Taw",
-  "ezra": "Ezr", "nehemia": "Neh", "ester": "Est", "ayub": "Ayb", "mazmur": "Mzm",
-  "amsal": "Ams", "pengkhotbah": "Pkh", "kidung agung": "Kid", "yesaya": "Yes", "yeremia": "Yer",
-  "ratapan": "Rat", "yehezkiel": "Yeh", "daniel": "Dan", "hosea": "Hos", "yoel": "Yl",
-  "amos": "Am", "obaja": "Ob", "yunus": "Yun", "mikha": "Mi", "nahum": "Nah",
-  "habakuk": "Hab", "zefanya": "Zef", "hagai": "Hag", "zakharia": "Za", "maleakhi": "Mal",
-  "matius": "Mat", "markus": "Mrk", "lukas": "Luk", "yohanes": "Yoh", "kisah para rasul": "Kis",
-  "roma": "Rm", "1 korintus": "1Kor", "2 korintus": "2Kor", "galatia": "Gal", "efesus": "Ef",
-  "filipi": "Flp", "kolose": "Kol", "1 tesalonika": "1Tes", "2 tesalonika": "2Tes",
-  "1 timotius": "1Tim", "2 timotius": "2Tim", "titus": "Tit", "filemon": "Flm", "ibrani": "Ibr",
-  "yakobus": "Yak", "1 petrus": "1Ptr", "2 petrus": "2Ptr", "1 yohanes": "1Yoh",
-  "2 yohanes": "2Yoh", "3 yohanes": "3Yoh", "yudas": "Yud", "wahyu": "Why"
+const BOOK_SLUGS = {
+  "kejadian": ["kejadian", "kej"],
+  "keluaran": ["keluaran", "kel"],
+  "imamat": ["imamat", "im"],
+  "bilangan": ["bilangan", "bil"],
+  "ulangan": ["ulangan", "ul"],
+  "yosua": ["yosua", "yos"],
+  "hakim-hakim": ["hakim-hakim", "hakim", "hak"],
+  "rut": ["rut"],
+  "1 samuel": ["1-samuel", "1samuel", "1-sam", "1sam"],
+  "2 samuel": ["2-samuel", "2samuel", "2-sam", "2sam"],
+  "1 raja-raja": ["1-raja-raja", "1raja-raja", "1-raj", "1raj"],
+  "2 raja-raja": ["2-raja-raja", "2raja-raja", "2-raj", "2raj"],
+  "1 tawarikh": ["1-tawarikh", "1tawarikh", "1-taw", "1taw"],
+  "2 tawarikh": ["2-tawarikh", "2tawarikh", "2-taw", "2taw"],
+  "ezra": ["ezra", "ezr"],
+  "nehemia": ["nehemia", "neh"],
+  "ester": ["ester", "est"],
+  "ayub": ["ayub", "ayb"],
+  "mazmur": ["mazmur", "mzm"],
+  "amsal": ["amsal", "ams"],
+  "pengkhotbah": ["pengkhotbah", "pkh"],
+  "kidung agung": ["kidung-agung", "kidung", "kid"],
+  "yesaya": ["yesaya", "yes"],
+  "yeremia": ["yeremia", "yer"],
+  "ratapan": ["ratapan", "rat"],
+  "yehezkiel": ["yehezkiel", "yeh"],
+  "daniel": ["daniel", "dan"],
+  "hosea": ["hosea", "hos"],
+  "yoel": ["yoel", "yl"],
+  "amos": ["amos", "am"],
+  "obaja": ["obaja", "ob"],
+  "yunus": ["yunus", "yun"],
+  "mikha": ["mikha", "mi"],
+  "nahum": ["nahum", "nah"],
+  "habakuk": ["habakuk", "hab"],
+  "zefanya": ["zefanya", "zef"],
+  "hagai": ["hagai", "hag"],
+  "zakharia": ["zakharia", "za"],
+  "maleakhi": ["maleakhi", "mal"],
+  "matius": ["matius", "mat"],
+  "markus": ["markus", "mrk"],
+  "lukas": ["lukas", "luk"],
+  "yohanes": ["yohanes", "yoh"],
+  "kisah para rasul": ["kisah-para-rasul", "kisah", "kis"],
+  "roma": ["roma", "rm"],
+  "1 korintus": ["1-korintus", "1korintus", "1-kor", "1kor"],
+  "2 korintus": ["2-korintus", "2korintus", "2-kor", "2kor"],
+  "galatia": ["galatia", "gal"],
+  "efesus": ["efesus", "ef"],
+  "filipi": ["filipi", "flp"],
+  "kolose": ["kolose", "kol"],
+  "1 tesalonika": ["1-tesalonika", "1tesalonika", "1-tes", "1tes"],
+  "2 tesalonika": ["2-tesalonika", "2tesalonika", "2-tes", "2tes"],
+  "1 timotius": ["1-timotius", "1timotius", "1-tim", "1tim"],
+  "2 timotius": ["2-timotius", "2timotius", "2-tim", "2tim"],
+  "titus": ["titus", "tit"],
+  "filemon": ["filemon", "flm"],
+  "ibrani": ["ibrani", "ibr"],
+  "yakobus": ["yakobus", "yak"],
+  "1 petrus": ["1-petrus", "1petrus", "1-ptr", "1ptr"],
+  "2 petrus": ["2-petrus", "2petrus", "2-ptr", "2ptr"],
+  "1 yohanes": ["1-yohanes", "1yohanes", "1-yoh", "1yoh"],
+  "2 yohanes": ["2-yohanes", "2yohanes", "2-yoh", "2yoh"],
+  "3 yohanes": ["3-yohanes", "3yohanes", "3-yoh", "3yoh"],
+  "yudas": ["yudas", "yud"],
+  "wahyu": ["wahyu", "why"]
 };
+
+function extractVerses(payload) {
+  if (!payload || typeof payload !== "object") return null;
+  const candidates = [
+    payload.data && payload.data.verses,
+    payload.data && payload.data.ayat,
+    Array.isArray(payload.data) ? payload.data : null,
+    payload.verses,
+    payload.ayat
+  ];
+
+  for (const list of candidates) {
+    if (Array.isArray(list) && list.length > 0) {
+      return list.map((item, i) => ({
+        ayat: item.verse_number ?? item.verse ?? item.ayat ?? item.number ?? (i + 1),
+        firman: item.text ?? item.firman ?? item.teks ?? item.content ?? ""
+      }));
+    }
+  }
+  return null;
+}
 
 export default async function handler(req, res) {
   const apiKey = process.env.ALKITAB_API_KEY || process.env.API_INDONESIA_KEY;
@@ -26,51 +99,58 @@ export default async function handler(req, res) {
 
   const kitabRaw = String((req.query && req.query.kitab) || "Yohanes").trim();
   const pasal = String((req.query && req.query.pasal) || "3").trim();
-  const abbr = BOOK_ABBR[kitabRaw.toLowerCase()] || kitabRaw;
   const baseUrl = (process.env.ALKITAB_API_URL || "https://use.apiindonesia.id/api/v1/alkitab").replace(/\/+$/, "");
 
-  const targetUrl = `${baseUrl}/verse/${encodeURIComponent(abbr)}/${encodeURIComponent(pasal)}`;
+  const lower = kitabRaw.toLowerCase();
+  const bookCandidates = BOOK_SLUGS[lower] || [lower.replace(/\s+/g, "-"), kitabRaw];
+
+  const urlsToTry = [];
+  for (const book of bookCandidates) {
+    const b = encodeURIComponent(book);
+    const p = encodeURIComponent(pasal);
+    urlsToTry.push(
+      `${baseUrl}/books/${b}/${p}`,
+      `${baseUrl}/books/${b}/chapters/${p}`,
+      `${baseUrl}/books/${b}/chapter/${p}`,
+      `${baseUrl}/books/${b}/verses/${p}`
+    );
+  }
+
+  const attempts = [];
 
   try {
-    const upstream = await fetch(targetUrl, {
-      headers: {
-        "Accept": "application/json",
-        "x-api-key": apiKey
-      }
-    });
-
-    const rawBody = await upstream.text();
-    let parsed;
-    try {
-      parsed = JSON.parse(rawBody);
-    } catch (_) {
-      parsed = null;
-    }
-
-    if (!upstream.ok) {
-      return res.status(upstream.status).json({
-        error: `API Alkitab mengembalikan HTTP ${upstream.status} (${targetUrl}): ${rawBody.slice(0, 140)}`
+    for (const url of urlsToTry) {
+      const upstream = await fetch(url, {
+        headers: {
+          "Accept": "application/json",
+          "x-api-key": apiKey
+        }
       });
+
+      const text = await upstream.text();
+      let json = null;
+      try {
+        json = JSON.parse(text);
+      } catch (_) {}
+
+      attempts.push(`${upstream.status} ${url}`);
+
+      if (upstream.ok) {
+        const verses = extractVerses(json);
+        if (verses) {
+          res.setHeader("Cache-Control", "public, max-age=86400");
+          return res.status(200).json({ data: verses });
+        }
+        if (json) {
+          res.setHeader("Cache-Control", "public, max-age=86400");
+          return res.status(200).json(json);
+        }
+      }
     }
 
-    // Normalisasi respons data.verses -> array { ayat, firman } agar pasti terbaca di index.html
-    const rawVerses = parsed && parsed.data && Array.isArray(parsed.data.verses)
-      ? parsed.data.verses
-      : Array.isArray(parsed && parsed.verses)
-      ? parsed.verses
-      : null;
-
-    if (rawVerses) {
-      const normalized = rawVerses.map((v, idx) => ({
-        ayat: v.verse_number ?? v.verse ?? v.ayat ?? (idx + 1),
-        firman: v.text ?? v.firman ?? v.teks ?? ""
-      }));
-      res.setHeader("Cache-Control", "public, max-age=86400");
-      return res.status(200).json({ data: normalized });
-    }
-
-    res.setHeader("Cache-Control", "public, max-age=86400");
-    return res.status(200).json(parsed || rawBody);
+    return res.status(404).json({
+      error: `Tidak ada path pasal yang cocok (${attempts.slice(0, 4).join(" | ")})`
+    });
   } catch (err) {
     return res.status(502).json({
       error: `Gagal terhubung ke API Alkitab: ${err && err.message ? err.message : "Network error"}`
