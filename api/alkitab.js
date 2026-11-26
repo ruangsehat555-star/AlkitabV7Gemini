@@ -29,37 +29,51 @@ export default async function handler(req, res) {
   const abbr = BOOK_ABBR[kitabRaw.toLowerCase()] || kitabRaw;
   const baseUrl = (process.env.ALKITAB_API_URL || "https://use.apiindonesia.id/api/v1/alkitab").replace(/\/+$/, "");
 
-  const candidates = [
-    `${baseUrl}/verse/${encodeURIComponent(abbr)}/${encodeURIComponent(pasal)}`,
-    `${baseUrl}/chapter/${encodeURIComponent(abbr)}/${encodeURIComponent(pasal)}`,
-    `${baseUrl}/passage?book=${encodeURIComponent(abbr)}&chapter=${encodeURIComponent(pasal)}`
-  ];
+  const targetUrl = `${baseUrl}/verse/${encodeURIComponent(abbr)}/${encodeURIComponent(pasal)}`;
 
-  let lastStatus = 502;
-  let lastDetail = "";
-
-  for (const targetUrl of candidates) {
-    try {
-      const upstream = await fetch(targetUrl, {
-        headers: {
-          "Accept": "application/json",
-          "x-api-key": apiKey
-        }
-      });
-      if (!upstream.ok) {
-        lastStatus = upstream.status;
-        lastDetail = await upstream.text();
-        continue;
+  try {
+    const upstream = await fetch(targetUrl, {
+      headers: {
+        "Accept": "application/json",
+        "x-api-key": apiKey
       }
-      const data = await upstream.json();
-      res.setHeader("Cache-Control", "public, max-age=86400");
-      return res.status(200).json(data);
-    } catch (err) {
-      lastDetail = err && err.message ? err.message : "Network error";
-    }
-  }
+    });
 
-  return res.status(lastStatus).json({
-    error: `API Alkitab gagal merespons (HTTP ${lastStatus})${lastDetail ? ": " + lastDetail.slice(0, 140) : ""}`
-  });
+    const rawBody = await upstream.text();
+    let parsed;
+    try {
+      parsed = JSON.parse(rawBody);
+    } catch (_) {
+      parsed = null;
+    }
+
+    if (!upstream.ok) {
+      return res.status(upstream.status).json({
+        error: `API Alkitab mengembalikan HTTP ${upstream.status} (${targetUrl}): ${rawBody.slice(0, 140)}`
+      });
+    }
+
+    // Normalisasi respons data.verses -> array { ayat, firman } agar pasti terbaca di index.html
+    const rawVerses = parsed && parsed.data && Array.isArray(parsed.data.verses)
+      ? parsed.data.verses
+      : Array.isArray(parsed && parsed.verses)
+      ? parsed.verses
+      : null;
+
+    if (rawVerses) {
+      const normalized = rawVerses.map((v, idx) => ({
+        ayat: v.verse_number ?? v.verse ?? v.ayat ?? (idx + 1),
+        firman: v.text ?? v.firman ?? v.teks ?? ""
+      }));
+      res.setHeader("Cache-Control", "public, max-age=86400");
+      return res.status(200).json({ data: normalized });
+    }
+
+    res.setHeader("Cache-Control", "public, max-age=86400");
+    return res.status(200).json(parsed || rawBody);
+  } catch (err) {
+    return res.status(502).json({
+      error: `Gagal terhubung ke API Alkitab: ${err && err.message ? err.message : "Network error"}`
+    });
+  }
 }
